@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Icônes : Lucide (https://lucide.dev), licence ISC -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La communication en période électorale : le guide animé</title>
+<meta name="description" content="Guide animé pour les collectivités : ce que la communication publique peut faire ou non avant une élection. Code électoral, Guide du maire, jurisprudence.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://shamsetdean.github.io/communication-electorale/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://shamsetdean.github.io/communication-electorale/">
+<meta property="og:title" content="La communication en période électorale : le guide animé">
+<meta property="og:description" content="Ce que la collectivité peut publier ou non avant une élection. Tout est sourcé, rien n'est inventé.">
+<meta property="og:image" content="https://shamsetdean.github.io/communication-electorale/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La communication en période électorale, guide animé, avec une urne dorée">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La communication en période électorale : le guide animé">
+<meta name="twitter:description" content="Ce que la collectivité peut publier ou non avant une élection. Tout est sourcé, rien n'est inventé.">
+<meta name="twitter:image" content="https://shamsetdean.github.io/communication-electorale/og-image.png">
+<style>
+  :root{
+    --ink:#14213d; --paper:#fbf8f1; --accent:#e4572e; --teal:#1b998b;
+    --gold:#f3a712; --soft:#e9e4d8; --muted:#5b6478; --white:#ffffff;
+    --navh:52px; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+  a{color:var(--teal)}
+  img,svg{display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  svg.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  section[id],footer[id]{scroll-margin-top:calc(var(--navh) + 8px)}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .right button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s}
+  .skip:focus{top:12px}
+  .hint-kbd{font-size:.82rem;color:var(--muted);margin-top:10px}
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold),var(--teal));z-index:60}
+
+  /* Navigation */
+  nav{position:sticky;top:0;height:var(--navh);background:rgba(251,248,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);z-index:50}
+  nav .wrap{height:100%;display:flex;align-items:center;gap:20px;overflow-x:auto;white-space:nowrap;font-size:.88rem;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{text-decoration:none;color:var(--muted);font-weight:600;position:relative;padding:4px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--accent);transition:width .3s}
+  nav a:hover,nav a.active{color:var(--ink)}
+  nav a.active::after,nav a:hover::after{width:100%}
+
+  /* Hero */
+  header.hero{min-height:92vh;display:flex;flex-wrap:wrap;align-content:center;align-items:center;position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:80px 0}
+  .hero .wrap{position:relative;z-index:2;flex:1 1 100%;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;width:100%}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .shield-box{display:none}}
+  .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:4px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,4.3rem);margin:20px 0 16px}
+  .hero h1 .typed{color:var(--gold);border-right:3px solid var(--gold);padding-right:4px;animation:caret 1s step-end infinite}
+  @keyframes caret{50%{border-color:transparent}}
+  .hero p{max-width:560px;font-size:1.12rem;opacity:.9}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--white);padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:700;border:none;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(228,87,46,.35)}
+  .hero .btn{margin-top:30px}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  .brand{position:absolute;top:22px;left:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;opacity:0;animation:slidein .5s .1s ease forwards}
+  .brand-mark{width:38px;height:38px;transition:transform .4s}
+  .brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06)}
+  .brand span{display:flex;flex-direction:column;line-height:1.05}
+  .brand b{font-family:Georgia,serif;font-size:1.15rem;letter-spacing:.02em}
+  .brand small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+  @media(max-width:860px){.brand{position:relative;top:auto;left:auto;margin:0 24px 18px}}
+  .socials{position:absolute;top:24px;right:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100% - 48px)}
+  .socials a{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--paper);text-decoration:none;border:1px solid rgba(251,248,241,.22);padding:6px 12px;border-radius:999px;opacity:0;animation:slidein .5s ease forwards;transition:background .25s,border-color .25s,transform .25s,color .25s}
+  .socials a svg.ico{width:14px;height:14px;transition:transform .4s}
+  .socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+  .socials a:hover svg.ico{transform:scale(1.2) rotate(-8deg)}
+  .socials a:nth-of-type(1){animation-delay:.2s}.socials a:nth-of-type(2){animation-delay:.3s}.socials a:nth-of-type(3){animation-delay:.4s}.socials a:nth-of-type(4){animation-delay:.5s}.socials a:nth-of-type(5){animation-delay:.6s}
+  @keyframes slidein{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  @media(max-width:860px){.socials{position:relative;top:auto;right:auto;justify-content:flex-start;padding:0 24px;margin-bottom:24px;max-width:none}}
+  .bits{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .bit{position:absolute;top:-40px;font-family:"Courier New",monospace;color:var(--teal);opacity:.3;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh)}}
+  .shield-box{display:flex;justify-content:center}
+  .shield{width:100%;max-width:320px;animation:float 5s ease-in-out infinite}
+  .shield .draw{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.4s .3s ease forwards}
+  .shield .lock{transform-origin:100px 125px;animation:pop .6s 2.2s both cubic-bezier(.3,1.6,.6,1)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(251,248,241,.5);border-radius:14px}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+  /* Sections */
+  section{padding:96px 0;border-bottom:1px solid var(--soft);position:relative}
+  section:nth-of-type(even){background:#f5f1e6}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  section h2{font-size:clamp(1.8rem,3.8vw,2.7rem);margin:8px 0 16px}
+  .lead{font-size:1.08rem;color:var(--muted);max-width:740px}
+  .ref{display:inline-block;margin-top:8px;font-size:.78rem;background:var(--soft);padding:2px 9px;border-radius:6px;color:var(--ink)}
+  .grid{display:grid;gap:18px;margin-top:36px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.g3,.g2{grid-template-columns:1fr}section{padding:70px 0}}
+
+  /* Apparition échelonnée */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+  .reveal.on{opacity:1;transform:none}
+
+  /* Frise */
+  .tl{background:var(--white);border-radius:var(--radius);padding:24px;border-top:6px solid var(--c,var(--teal));box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .tl .yr{font-family:Georgia,serif;font-size:2.2rem;color:var(--c,var(--teal));line-height:1}
+  .tl b{display:block;margin:10px 0 6px}
+
+  /* Inclinaison au survol */
+  .tilt{transition:transform .2s ease;transform-style:preserve-3d;will-change:transform}
+
+  /* Détecteur */
+  .chip{background:var(--white);border:2px solid var(--soft);border-radius:14px;padding:18px;cursor:pointer;font-weight:600;transition:border-color .25s,background .25s,transform .25s;user-select:none;height:100%}
+  .chip .who{display:inline-block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px;display:block}
+  .chip:hover{transform:translateY(-3px);border-color:var(--ink)}
+  .chip .ans{display:block;font-weight:400;font-size:.9rem;margin-top:0;max-height:0;opacity:0;overflow:hidden;transition:all .4s}
+  .chip.open .ans{max-height:160px;opacity:1;margin-top:10px}
+  .chip.yes.open{border-color:var(--teal);background:#e8f6f4}
+  .chip.no.open{border-color:var(--gold);background:#fdf3de}
+  .chip.open{animation:shake .4s}
+  @keyframes shake{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+
+  /* Cartes retournables : hauteur commune, pas de débordement */
+  .flip{perspective:1000px;cursor:pointer;min-height:240px}
+  .flip-in{display:grid;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .flip.turned .flip-in{transform:rotateY(180deg)}
+  .face{grid-area:1/1;border-radius:var(--radius);padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:var(--ink);color:var(--paper)}
+  .front .num{font-family:Georgia,serif;font-size:2.6rem;color:var(--gold);line-height:1}
+  .front h3{font-size:1.25rem;margin-top:10px}
+  .front small{opacity:.6;margin-top:12px;display:flex;align-items:center;gap:6px}
+  .back{background:var(--teal);color:var(--white);transform:rotateY(180deg);font-size:.95rem}
+
+  /* Check-list */
+  .check{display:grid;gap:12px;margin-top:34px}
+  .item{display:flex;gap:16px;align-items:flex-start;background:var(--white);border-radius:14px;padding:18px 20px;cursor:pointer;border:2px solid transparent;transition:border-color .25s,transform .25s}
+  .item:hover{border-color:var(--soft);transform:translateX(6px)}
+  .box{width:30px;height:30px;margin-top:2px;border:2.5px solid var(--ink);border-radius:8px;flex:none;display:grid;place-items:center;transition:all .25s}
+  .box svg{width:18px;height:18px;stroke:var(--white);stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .1s}
+  .item.done .box{background:var(--teal);border-color:var(--teal);transform:scale(1.1)}
+  .item.done .box svg{stroke-dashoffset:0}
+  .item.done h3{text-decoration:line-through;text-decoration-color:var(--teal)}
+  .item h3{font-family:inherit;font-size:1.04rem}
+  .item p{font-size:.92rem;color:var(--muted)}
+  .meter{margin-top:24px;background:var(--soft);border-radius:999px;height:16px;overflow:hidden}
+  .meter div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s;background-size:200% 100%;animation:shine 3s linear infinite}
+  @keyframes shine{to{background-position:-200% 0}}
+  .meter-label{font-weight:700;margin-top:8px}
+
+  /* Cartes génériques */
+  .card{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .card h3{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-size:1.2rem}
+  .card h3 .ico{color:var(--accent)}
+  .list{list-style:none}
+  .list li{padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed var(--soft)}
+  .list li:last-child{border:none}
+  .list li::before{content:"";position:absolute;left:4px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
+  /* Orbite DPO */
+  .orbit-zone{display:flex;align-items:center;justify-content:center;height:100%;padding:40px 0;overflow:hidden}
+  .orbit{position:relative;width:min(calc(100% - 100px),320px);aspect-ratio:1}
+  .orbit .track{position:absolute;inset:12%;border:2px dashed rgba(20,33,61,.18);border-radius:50%}
+  .orbit .core{position:absolute;inset:33%;border-radius:50%;background:var(--accent);color:var(--white);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(228,87,46,.4)}100%{box-shadow:0 0 0 26px rgba(228,87,46,0)}}
+  .ring{position:absolute;inset:0;animation:spin 32s linear infinite}
+  .sat{position:absolute;width:0;height:0;animation:spin 32s linear infinite reverse}
+  .sat span{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:var(--paper);font-size:.76rem;font-weight:600;padding:6px 10px;border-radius:10px;white-space:nowrap}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .types .type{background:var(--soft);border-radius:14px;padding:18px;height:100%}
+  .type b{display:block;color:var(--accent);margin-bottom:4px}
+  .warn{margin-top:22px;background:#fdf3de;border-left:6px solid var(--gold);padding:18px 20px;border-radius:10px}
+
+  /* Parcours pour devenir DPO */
+  .path{position:relative;margin-top:40px;padding-left:56px}
+  .path .line{position:absolute;left:21px;top:10px;bottom:10px;width:4px;background:var(--soft);border-radius:2px;overflow:hidden}
+  .path .line i{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--teal),var(--gold),var(--accent));transition:height .2s linear}
+  .step{position:relative;background:var(--white);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(20,33,61,.06)}
+  .step:last-child{margin-bottom:0}
+  .step .dot{position:absolute;left:-48px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--white);border:3px solid var(--soft);display:grid;place-items:center;font-weight:800;font-size:.9rem;transition:all .4s}
+  .step.lit .dot{background:var(--teal);border-color:var(--teal);color:var(--white);transform:scale(1.12)}
+  .step h3{font-size:1.15rem;margin-bottom:6px}
+  .bars{display:grid;gap:10px;margin-top:14px}
+  .bar{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:.9rem}
+  @media(max-width:520px){.bar{grid-template-columns:100px 1fr 44px}}
+  .bar .track2{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .bar .fill{height:100%;width:0;border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bar b{text-align:right}
+
+  /* Jeu peut / ne peut pas */
+  .game{margin-top:34px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.9rem}
+  .stmt{font-family:Georgia,serif;font-size:1.35rem;margin:20px 0;min-height:3.4em;display:flex;align-items:center;transition:opacity .25s,transform .25s}
+  .stmt.out{opacity:0;transform:translateX(-30px)}
+  .game-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gbtn{border:none;border-radius:12px;padding:16px;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s}
+  .gbtn:hover:not([disabled]){transform:translateY(-2px)}
+  .gbtn[disabled]{opacity:.55;cursor:default}
+  .gbtn.can{background:#e8f6f4;color:#0f6b61}
+  .gbtn.cannot{background:#fde8e2;color:#a23a1b}
+  .gfeed{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .gfeed.show{display:block;animation:fadeup .35s}
+  @keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+  .piles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:640px){.piles,.game-btns{grid-template-columns:1fr}}
+  .pile{border-radius:14px;padding:16px;min-height:80px}
+  .pile h4{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .pile.can{background:#e8f6f4} .pile.cannot{background:#fde8e2}
+  .pile div{font-size:.86rem;padding:6px 0;border-bottom:1px dashed rgba(20,33,61,.12);animation:fadeup .4s}
+
+  /* Droits */
+  .rights{margin-top:30px;display:grid;gap:10px}
+  .right{background:var(--white);border-radius:14px;overflow:hidden;border:2px solid transparent;transition:border-color .3s}
+  .right.open{border-color:var(--teal)}
+  .right button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:18px 22px;font-weight:700}
+  .right .plus{transition:transform .3s;font-size:1.5rem;line-height:1;color:var(--accent)}
+  .right.open .plus{transform:rotate(45deg)}
+  .right .body{max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 22px;color:var(--muted)}
+  .right.open .body{max-height:240px;padding-bottom:18px}
+  .delay{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .delay .pill{background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:700}
+  .delay .pill.alt{background:var(--gold);color:var(--ink)}
+
+  /* Chrono 72 h */
+  .alarm{margin-top:34px;background:var(--ink);color:var(--paper);border-radius:22px;padding:34px;display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
+  @media(max-width:720px){.alarm{grid-template-columns:1fr;text-align:center}.alarm .steps3{text-align:left}}
+  .clock{width:190px;height:190px;margin:0 auto;position:relative}
+  .clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .clock .val{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:2.3rem;color:var(--gold)}
+  .alarm.ringing .clock{animation:shake .3s 3}
+  .steps3{display:grid;gap:10px;margin:16px 0}
+  .steps3 div{background:rgba(255,255,255,.08);padding:12px 14px;border-radius:10px}
+  .alarm .ref{background:rgba(255,255,255,.12);color:inherit}
+
+  /* Sanctions */
+  .lvl{border-radius:var(--radius);padding:24px;color:var(--white);height:100%}
+  .lvl .big{font-family:Georgia,serif;font-size:2.1rem;display:block;line-height:1.1;margin-bottom:8px}
+  .counter{font-variant-numeric:tabular-nums}
+
+  /* Quiz */
+  .quiz{margin-top:30px;background:var(--white);border-radius:22px;padding:32px;box-shadow:0 10px 30px rgba(20,33,61,.08);position:relative;overflow:hidden}
+  .q-head{display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:.9rem}
+  .q-bar{height:6px;background:var(--soft);border-radius:999px;margin-top:10px;overflow:hidden}
+  .q-bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+  .q-text{font-family:Georgia,serif;font-size:1.4rem;margin:18px 0 20px}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;background:var(--paper);border:2px solid var(--soft);border-radius:12px;padding:14px 16px;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+  .opt:hover:not([disabled]){border-color:var(--ink);transform:translateX(4px)}
+  .opt.good{background:#e8f6f4;border-color:var(--teal)}
+  .opt.bad{background:#fde8e2;border-color:var(--accent);animation:shake .3s 2}
+  .explain{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .explain.show{display:block;animation:fadeup .35s}
+  .quiz .btn{margin-top:18px}
+  .score{text-align:center}
+  .score .big{font-family:Georgia,serif;font-size:4rem;color:var(--accent)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;animation:drop 2.6s ease-in forwards;pointer-events:none}
+  @keyframes drop{to{transform:translateY(520px) rotate(720deg);opacity:0}}
+
+  /* Pied de page */
+  footer{background:var(--ink);color:var(--paper);padding:80px 0 40px}
+  footer h2{font-size:1.9rem;margin-bottom:20px}
+  footer ol{padding-left:22px;display:grid;gap:10px;font-size:.9rem}
+  footer a{color:var(--gold);word-break:break-all}
+  .legal{margin-top:50px;padding-top:18px;border-top:1px solid rgba(251,248,241,.12);font-size:.78rem;opacity:.65;transition:opacity .3s}
+  .legal:hover,.legal[open]{opacity:.9}
+  .legal summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+  .legal summary::-webkit-details-marker{display:none}
+  .legal summary::after{content:"+";font-size:1rem;line-height:1;transition:transform .3s}
+  .legal[open] summary::after{transform:rotate(45deg)}
+  .legal-body{margin-top:12px;display:grid;gap:8px;max-width:820px;line-height:1.55;animation:fadeup .35s}
+  .legal-body a{word-break:normal}
+  .legal-ref{opacity:.7;font-style:italic}
+  .bottom{margin-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;opacity:.7}
+  #toTop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--white);border:none;cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(20px);transition:all .3s;z-index:55}
+  #toTop.show{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .shield .draw{stroke-dashoffset:0}
+  }
+
+  .hero-ico .draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.4s .3s ease forwards}
+  .hero-ico .pop{transform-box:fill-box;transform-origin:center;animation:pop .6s 1.8s both cubic-bezier(.3,1.6,.6,1)}
+  .hero-ico .float2{animation:float 3s ease-in-out infinite}
+
+  .hero-ico .float2{animation:dropin 3.2s ease-in-out 2.6s infinite}
+  @keyframes dropin{0%{transform:none;opacity:1}55%{transform:translateY(16px);opacity:1}72%{transform:translateY(22px);opacity:0}73%{transform:translateY(-8px);opacity:0}100%{transform:none;opacity:1}}
+  .calc{margin-top:28px;background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(20,33,61,.07)}
+  .calc h3{font-size:1.25rem}
+  .calc-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+  .calc-row label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+  .calc-row select{font:inherit;padding:10px 14px;border-radius:10px;border:2px solid var(--soft);background:var(--paper);min-width:160px}
+  .calc-out{margin-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+  .calc-out b{font-family:Georgia,serif;font-size:2rem;color:var(--accent)}
+  .calc-out b.flash{animation:fadeup .4s}
+  .sim{margin-top:30px;display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center}
+  @media(max-width:720px){.sim{grid-template-columns:1fr}}
+  .phone{background:var(--ink);color:var(--paper);border-radius:34px;padding:18px;border:6px solid #0b1428;min-height:380px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 40px rgba(20,33,61,.25)}
+  .ph-top{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;opacity:.85}
+  .ph-post{background:rgba(255,255,255,.08);border-radius:16px;padding:14px}
+  .ph-post p{margin-top:6px;font-size:.92rem}
+  .ph-msg{border-radius:14px;padding:14px;font-size:.9rem;display:none}
+  .ph-msg.ok{display:block;background:#e8f6f4;color:#0f6b61;animation:fadeup .35s}
+  .ph-msg.ko{display:block;background:#fde8e2;color:#a23a1b;animation:shake .35s 2}
+  .sim-btns{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#bases">Aller au contenu</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="bits" id="bits" aria-hidden="true"></div>
+  <a class="brand" href="#" aria-label="ÉLECTIONS et collectivités, haut de page"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fbf8f1" fill-opacity=".08" stroke="rgba(251,248,241,.25)"/><rect x="14" y="30" width="36" height="22" rx="3" fill="none" stroke="#f3a712" stroke-width="3.2" stroke-linejoin="round"/><line x1="24" y1="30" x2="40" y2="30" stroke="#14213d" stroke-width="4"/><rect x="25" y="12" width="14" height="20" rx="2" fill="#f3a712"/><path d="M28.5 21 l3 3 5-6" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="42" x2="44" y2="42" stroke="#f3a712" stroke-width="2.4" stroke-linecap="round" opacity=".6"/></svg><span><b>ÉLECTIONS</b><small>Collectivités</small></span></a>
+  <div class="socials" aria-label="Réseaux sociaux">
+    <a href="https://www.linkedin.com/in/shamsguettaf/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01" />
+  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+  <rect width="20" height="14" x="2" y="6" rx="2" /></svg>LinkedIn</a>
+    <a href="https://github.com/shamsetdean" target="_blank" rel="noopener" aria-label="GitHub (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg>GitHub</a>
+    <a href="https://x.com/shamsetdean" target="_blank" rel="noopener" aria-label="X (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></svg>X</a>
+    <a href="https://www.instagram.com/shamsetdean" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+  <circle cx="12" cy="13" r="3" /></svg>Instagram</a>
+    <a href="https://www.facebook.com/shamsetdean" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg>Facebook</a>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Guide animé pour les collectivités territoriales</span>
+      <h1><span class="sr-only">La communication en période électorale, expliquée simplement</span><span aria-hidden="true">Communiquer avant une élection,<br><span class="typed" id="typed"></span></span></h1>
+      <p>Ce que la collectivité peut publier, ce qu'elle doit éviter et ce qu'elle risque, dans les mois qui précèdent un scrutin. Chaque point renvoie au Code électoral et au Guide du maire.</p>
+      <a class="btn" href="#bases">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Commencer la visite
+      </a>
+    </div>
+    <div class="shield-box" aria-hidden="true"><svg class="shield hero-ico" viewBox="0 0 64 64"><g class="float2"><g class="pop"><rect x="25" y="8" width="14" height="19" rx="2" fill="#f3a712"/><path d="M28.5 17 l3 3 5-6" fill="none" stroke="#14213d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></g><rect class="draw" x="12" y="30" width="40" height="24" rx="3" fill="#183a52" stroke="#f3a712" stroke-width="2.2" stroke-linejoin="round"/><line x1="23" y1="30" x2="41" y2="30" stroke="#14213d" stroke-width="3"/><line x1="19" y1="43" x2="45" y2="43" stroke="#f3a712" stroke-width="1.8" stroke-linecap="round" opacity=".5"/></svg></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
+
+<nav><div class="wrap"><a href="#bases">Calendrier</a><a href="#criteres">Critères du juge</a><a href="#permis">Autorisé ou interdit</a><a href="#supports">Supports</a><a href="#moyens">Moyens publics</a><a href="#sanctions">Sanctions</a><a href="#veille">La veille</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a><a href="#mentions">Mentions légales</a></div></nav>
+
+<section id="bases"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 1</span>
+    <h2>Pourquoi des règles avant une élection ?</h2>
+    <p class="lead">Pendant la période qui précède un scrutin, la collectivité continue d'informer ses habitants. Selon le Guide du maire publié par le ministère de l'Intérieur, aucune disposition n'oblige le maire à arrêter sa communication avant une élection. Elle ne doit simplement pas devenir de la propagande en faveur d'un candidat ou d'une liste. L'objectif du législateur est d'assurer l'égalité entre les candidats.</p>
+    <span class="ref">Code électoral, art. L52-1, L49 et L52-8</span>
+  </div>
+  <div class="grid g3">
+    <div class="tl reveal tilt" style="--c:var(--teal)"><div class="yr">6 mois</div><b>Avant le mois du scrutin</b><p>À compter du premier jour du sixième mois précédant le mois de l'élection : aucune campagne de promotion publicitaire des réalisations ou de la gestion de la collectivité.</p><span class="ref">Code électoral, art. L52-1</span></div>
+    <div class="tl reveal tilt" style="--c:var(--gold);--d:.12s"><div class="yr">J-1, 0 h</div><b>La veille du scrutin</b><p>À partir de zéro heure, il est interdit de distribuer des documents électoraux et de diffuser par voie électronique tout message ayant le caractère de propagande électorale.</p><span class="ref">Code électoral, art. L49</span></div>
+    <div class="tl reveal tilt" style="--c:var(--accent);--d:.24s"><div class="yr">Toujours</div><b>Les moyens publics</b><p>Les personnes morales, donc les collectivités, ne peuvent jamais financer la campagne d'un candidat. Cette interdiction ne se limite pas à la période préélectorale.</p><span class="ref">Code électoral, art. L52-8</span></div>
+  </div>
+  <div class="calc reveal">
+    <h3>Calculez le début de la période</h3>
+    <p class="hint-kbd">Choisissez le mois et l'année d'une élection générale : la date d'entrée en vigueur de l'interdiction de l'article L52-1 s'affiche.</p>
+    <div class="calc-row">
+      <label>Mois du scrutin <select id="calcM"></select></label>
+      <label>Année <select id="calcY"></select></label>
+    </div>
+    <div class="calc-out" aria-live="polite"><span>Promotion des réalisations interdite à partir du</span><b id="calcOut"></b></div>
+    <p class="hint-kbd">Exemple confirmé par le Guide du maire 2026 : pour les municipales de mars 2026, la période a commencé le 1er septembre 2025.</p>
+  </div>
+</div></section>
+<section id="criteres"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 2</span>
+    <h2>Les quatre critères du juge</h2>
+    <p class="lead">Il n'existe pas de liste officielle de ce qui est permis. Le juge de l'élection examine chaque document au cas par cas. Le Guide du maire 2026 résume les critères qu'il utilise. Retournez les cartes.</p>
+    <span class="ref">Guide du maire 2026, chapitre 8</span>
+    <p class="hint-kbd">Au clavier : touche Tab pour passer d'une carte à l'autre, Entrée ou Espace pour la retourner.</p>
+  </div>
+  <div class="grid g2">
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">01</span><h3>Le contenu</h3><small>Retourner la carte</small></div><div class="face back">Le juge regarde les termes employés et l'existence ou non d'une polémique électorale (CE, 6 février 2002, n° 236264). Un ton valorisant les réalisations de l'équipe sortante est un signal d'alerte.</div></div></div>
+    <div class="flip reveal" style="--d:.08s"><div class="flip-in"><div class="face front"><span class="num">02</span><h3>La régularité</h3><small>Retourner la carte</small></div><div class="face back">Le bulletin ou le magazine doit garder sa périodicité et son format habituels (CE, 20 mai 2005, n° 274400). Un numéro spécial ou une édition plus épaisse à l'approche du scrutin attire l'attention.</div></div></div>
+    <div class="flip reveal" style="--d:.16s"><div class="flip-in"><div class="face front"><span class="num">03</span><h3>La neutralité</h3><small>Retourner la carte</small></div><div class="face back">Le contenu doit rester informatif et porter sur des projets ou des manifestations intéressant la vie locale, sans mise en valeur de l'action des élus en place.</div></div></div>
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">04</span><h3>Le support et la diffusion</h3><small>Retourner la carte</small></div><div class="face back">Le juge apprécie aussi le support utilisé et les conditions de diffusion : nombre d'exemplaires, public visé, moment choisi.</div></div></div>
+  </div>
+</div></section>
+<section id="permis"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 3</span>
+    <h2>Autorisé ou interdit ?</h2>
+    <p class="lead">Douze situations tirées de la vie d'un service communication. Pour chacune, décidez si elle est autorisée ou interdite pendant la période préélectorale. Chaque réponse cite sa source.</p>
+  </div>
+  <div class="game reveal" id="game">
+    <div class="game-top"><span id="gCount">Affirmation 1 sur 12</span><span id="gScore">Bonnes réponses : 0</span></div>
+    <div class="stmt" id="gStmt" aria-live="polite"></div>
+    <div class="game-btns" role="group" aria-label="Votre réponse">
+      <button class="gbtn can" data-v="1"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Autorisé</button>
+      <button class="gbtn cannot" data-v="0"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Interdit</button>
+    </div>
+    <div class="gfeed" id="gFeed" aria-live="polite"></div>
+    <button class="btn" id="gNext" style="display:none;margin-top:16px">Suivante</button>
+    <div class="piles">
+      <div class="pile can"><h4>Autorisé</h4><div id="pileCan"></div></div>
+      <div class="pile cannot"><h4>Interdit</h4><div id="pileCannot"></div></div>
+    </div>
+  </div>
+</div></section>
+<section id="supports"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 4</span>
+    <h2>Support par support</h2>
+    <p class="lead">Chaque outil de communication a ses points de vigilance. Ouvrez les rubriques.</p>
+  </div>
+  <div class="rights">
+    <div class="right reveal"><button>Le magazine ou bulletin municipal<span class="plus">+</span></button><div class="body">Il doit rester « neutre et informatif », consacré à des projets ou manifestations intéressant la vie locale, avec un contenu et une présentation semblables aux éditions précédentes. <span class="ref">Guide du maire 2026</span></div></div>
+    <div class="right reveal"><button>La tribune de l'opposition<span class="plus">+</span></button><div class="body">Elle continue de paraître. Le maire n'a pas de droit de regard sur son contenu et ne peut s'y opposer, sauf texte manifestement outrageant, diffamatoire ou injurieux (CE, 7 mai 2012, n° 353536 ; CE, 27 juin 2018, n° 406081). <span class="ref">CGCT, art. L2121-27-1</span></div></div>
+    <div class="right reveal"><button>Le site internet<span class="plus">+</span></button><div class="body">Il doit respecter la neutralité des moyens publics. L'utiliser pour la campagne d'une liste, ou y placer un lien vers le site d'une liste, constitue un avantage prohibé. <span class="ref">Code électoral, art. L52-8 ; Guide du maire 2026</span></div></div>
+    <div class="right reveal"><button>Les réseaux sociaux<span class="plus">+</span></button><div class="body">Les interdictions et restrictions du Code électoral en matière de propagande s'appliquent à tout message diffusé par voie électronique. Les comptes de la collectivité obéissent donc aux mêmes règles que ses autres supports. <span class="ref">Code électoral, art. L48-1</span></div></div>
+    <div class="right reveal"><button>Inaugurations, vœux et fêtes locales<span class="plus">+</span></button><div class="body">Contenu neutre, d'intérêt général, sans référence à l'élection ni aux projets futurs, y compris dans les discours, les documents remis et les films projetés. L'événement ne doit être ni avancé ni reporté. <span class="ref">Guide du maire 2026</span></div></div>
+    <div class="right reveal"><button>L'affichage<span class="plus">+</span></button><div class="body">Pendant la période électorale, l'affichage électoral se fait sur les emplacements spéciaux réservés par l'autorité municipale, avec une surface égale pour chaque candidat ou liste. <span class="ref">Code électoral, art. L51</span></div></div>
+    <div class="right reveal"><button>La publicité commerciale<span class="plus">+</span></button><div class="body">L'utilisation à des fins de propagande électorale de tout procédé de publicité commerciale par voie de presse ou de communication audiovisuelle est interdite pendant la période fixée par la loi. <span class="ref">Code électoral, art. L52-1, alinéa 1</span></div></div>
+  </div>
+</div></section>
+<section id="moyens"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 5</span>
+    <h2>Les moyens de la collectivité ne financent pas une campagne</h2>
+    <p class="lead">L'article L52-8 du Code électoral interdit aux personnes morales, à l'exception des partis ou groupements politiques, de participer au financement de la campagne d'un candidat, en lui consentant des dons sous quelque forme que ce soit ou en lui fournissant des biens, services ou autres avantages. Une réponse ministérielle précise que cette interdiction est absolue et n'est pas limitée aux périodes préélectorales.</p>
+  </div>
+  <div class="check" id="check">
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Garder le rythme et la maquette habituels</h3><p>Mêmes dates de parution, même nombre de pages, même ton pour le magazine et les supports réguliers.</p><span class="ref">Guide du maire 2026</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Relire chaque contenu sous l'angle de la neutralité</h3><p>Informer sur un service ou un événement, sans valoriser le bilan ni les élus en place.</p><span class="ref">Code électoral, art. L52-1</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Ne pas créer de nouveau support</h3><p>Pas de numéro spécial, de plaquette bilan ou de campagne d'affichage institutionnelle nouvelle à l'approche du scrutin.</p><span class="ref">Guide du maire 2026</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Maintenir le calendrier des événements</h3><p>Ni inauguration avancée, ni manifestation reportée pour coller au scrutin.</p><span class="ref">Guide du maire 2026</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Séparer strictement moyens publics et campagne</h3><p>Locaux, téléphones, véhicules, fichiers, site et réseaux de la collectivité ne servent à aucun candidat.</p><span class="ref">Code électoral, art. L52-8</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Publier la tribune de l'opposition</h3><p>Sans droit de regard sur son contenu, sauf texte manifestement outrageant, diffamatoire ou injurieux.</p><span class="ref">CGCT, art. L2121-27-1</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Rappeler aux agents qu'ils ne distribuent aucun document de candidat</h3><p>Bulletins, professions de foi et circulaires sont exclus.</p><span class="ref">Code électoral, art. L50</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Geler toute nouvelle publication électorale la veille</h3><p>Aucun nouveau message de propagande à partir de la veille du scrutin à zéro heure.</p><span class="ref">Code électoral, art. L49</span></div></div>
+  </div>
+  <div class="meter"><div id="meterBar"></div></div>
+  <p class="meter-label" id="meterLabel" aria-live="polite">0 % de la check-list cochée</p>
+</div></section>
+<section id="sanctions"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 6</span>
+    <h2>Ce que risquent la collectivité et les candidats</h2>
+    <p class="lead">Une erreur de communication peut avoir des conséquences pénales, financières et électorales.</p>
+  </div>
+  <div class="grid g3">
+    <div class="lvl reveal tilt" style="background:var(--accent)"><span class="big"><span class="counter" data-to="75">0</span> 000 €</span>Amende prévue pour toute infraction à l'article L52-1. <span class="ref" style="background:rgba(255,255,255,.18);color:inherit">Code électoral, art. L90-1</span></div>
+    <div class="lvl reveal tilt" style="background:var(--gold);color:var(--ink);--d:.12s"><span class="big">Annulation</span>Tout manquement à l'article L52-1 peut entraîner l'annulation de l'élection par le juge, selon une réponse ministérielle publiée à l'Assemblée nationale.</div>
+    <div class="lvl reveal tilt" style="background:var(--teal);--d:.24s"><span class="big">Inéligibilité</span>Le juge peut prononcer une inéligibilité, notamment en cas de manœuvres frauduleuses. Une dépense publique jugée électorale peut aussi être réintégrée dans le compte de campagne du candidat. <span class="ref" style="background:rgba(255,255,255,.18);color:inherit">Code électoral, art. L118-4</span></div>
+  </div>
+</div></section>
+<section id="veille"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 7</span>
+    <h2>La veille du scrutin : le silence</h2>
+    <p class="lead">À partir de la veille du scrutin à zéro heure, il est interdit de distribuer ou faire distribuer des bulletins, circulaires et autres documents, et de diffuser par voie électronique tout message ayant le caractère de propagande électorale. Essayez de publier ci-dessous.</p>
+  </div>
+  <div class="sim reveal">
+    <div class="phone" aria-label="Simulation de publication sur un réseau social">
+      <div class="ph-top"><span id="simDay">Jeudi</span><span id="simHour">18:00</span></div>
+      <div class="ph-post"><b>Compte de la collectivité</b><p>Nouveau message : « Votez pour un bilan qui parle de lui-même ! »</p></div>
+      <div class="ph-msg" id="simMsg" aria-live="polite"></div>
+    </div>
+    <div class="sim-ctrl">
+      <p>Faites avancer l'horloge, puis tentez de publier.</p>
+      <div class="sim-btns">
+        <button class="btn" id="simNext">Avancer de 6 heures</button>
+        <button class="btn ghost" id="simPub">Publier</button>
+      </div>
+      <p class="hint-kbd">Rappel : un site non modifié peut rester en ligne. Ce qui est interdit, c'est un nouveau message de propagande (CE, 8 juillet 2002).</p>
+      <span class="ref">Code électoral, art. L49</span>
+    </div>
+  </div>
+</div></section>
+<section id="quiz"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 8</span>
+    <h2>Le quiz final</h2>
+    <p class="lead">Huit questions pour vérifier que tout est bien rentré.</p>
+  </div>
+  <div class="quiz reveal" id="quizBox" aria-live="polite"></div>
+</div></section>
+
+
+<footer id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <ol>
+    <li>Code électoral, Légifrance (articles L48-1, L49, L50, L50-1, L51, L52-1, L52-8, L90-1, L118-4) : <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070239" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070239</a></li>
+    <li>Code général des collectivités territoriales, Légifrance (article L2121-27-1) : <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070633</a></li>
+    <li>Ministère de l'Intérieur (DGCL), Guide du maire 2026, chapitre 8 : <a href="https://www.collectivites-locales.gouv.fr/files/files/1.%20Connaitre%20les%20acteurs%20et%20les%20institutions/3.%20Elus%20locaux/guide%20du%20maire%202026/Chapitre%208_DGCL_Guide-du-Maire_2026_PDF.pdf" target="_blank" rel="noopener">https://www.collectivites-locales.gouv.fr/files/files/1.%20Connaitre%20les%20acteurs%20et%20les%20institutions/3.%20Elus%20locaux/guide%20du%20maire%202026/Chapitre%208_DGCL_Guide-du-Maire_2026_PDF.pdf</a></li>
+    <li>Vie-publique.fr, « Municipales 2026 : quelle communication en période préélectorale ? » : <a href="https://www.vie-publique.fr/eclairage/269985-municipales-2026-quelle-communication-en-periode-pre-electorale" target="_blank" rel="noopener">https://www.vie-publique.fr/eclairage/269985-municipales-2026-quelle-communication-en-periode-pre-electorale</a></li>
+    <li>Vie-publique.fr, « Municipales 2026 : les règles de la campagne électorale » : <a href="https://www.vie-publique.fr/eclairage/24056-municipales-2026-les-regles-de-la-campagne-electorale" target="_blank" rel="noopener">https://www.vie-publique.fr/eclairage/24056-municipales-2026-les-regles-de-la-campagne-electorale</a></li>
+    <li>Assemblée nationale, réponse ministérielle n° 31853 (sanctions de l'article L52-1) : <a href="https://questions.assemblee-nationale.fr/dyn/13/questions/QANR5L13QE31853.pdf" target="_blank" rel="noopener">https://questions.assemblee-nationale.fr/dyn/13/questions/QANR5L13QE31853.pdf</a></li>
+    <li>Assemblée nationale, réponse ministérielle n° 108456 (utilisation des moyens municipaux) : <a href="https://www.assemblee-nationale.fr/dyn/13/questions/QANR5L13QE108456.pdf" target="_blank" rel="noopener">https://www.assemblee-nationale.fr/dyn/13/questions/QANR5L13QE108456.pdf</a></li>
+    <li>Assemblée nationale, réponse ministérielle n° 3095 (interdiction absolue de l'article L52-8) : <a href="https://www.assemblee-nationale.fr/dyn/13/questions/QANR5L13QE3095.pdf" target="_blank" rel="noopener">https://www.assemblee-nationale.fr/dyn/13/questions/QANR5L13QE3095.pdf</a></li>
+    <li>Assemblée nationale, réponse ministérielle n° 39161 (sites internet la veille du scrutin) : <a href="https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE39161.pdf" target="_blank" rel="noopener">https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE39161.pdf</a></li>
+  </ol>
+
+  <details class="legal" id="mentions">
+    <summary>Mentions légales</summary>
+    <div class="legal-body">
+      <p><b>Éditeur et directeur de la publication :</b> Shams Guettaf, à titre non professionnel. Ses éléments d'identification personnelle ont été communiqués à l'hébergeur.</p>
+      <p><b>Hébergeur :</b> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://pages.github.com" target="_blank" rel="noopener">pages.github.com</a></p>
+      <p><b>Données personnelles :</b> cette page ne collecte aucune donnée, ne dépose aucun cookie et ne charge aucune ressource extérieure. Les réponses aux jeux restent dans le navigateur. L'hébergeur indique que l'adresse IP des visiteurs d'un site GitHub Pages est enregistrée à des fins de sécurité (<a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">documentation GitHub Pages</a>).</p>
+      <p><b>Contenu :</b> document de sensibilisation, qui ne remplace ni les textes officiels ni l'avis d'un juriste. Seuls les textes publiés sur Légifrance font foi. Les liens externes relèvent de la responsabilité de leurs éditeurs.</p>
+      <p class="legal-ref">Mentions établies conformément à l'article 1er-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique.</p>
+    </div>
+  </details>
+
+  <div class="bottom">
+    <span>Document mis à jour le 1er décembre 2026 à partir des textes en vigueur à cette date.</span>
+    <a href="#" style="color:inherit">Retour en haut</a>
+  </div>
+</div></footer>
+
+<button id="toTop" aria-label="Retour en haut"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+const CFG={"words": ["sans faux pas", "en clair", "pour les agents", "pour les élus"], "orbit": [], "checkDone": "la communication de la collectivité est prête pour la période électorale.", "game": [{"s": "Publier le magazine municipal à sa date habituelle, avec la même maquette et des articles d'information sur la vie locale.", "v": 1, "e": "Un bulletin « neutre et informatif », consacré à des projets ou manifestations de la vie locale et semblable aux éditions précédentes, reste possible (Guide du maire 2026)."}, {"s": "Éditer, trois mois avant le scrutin, une plaquette « Six ans de réalisations » financée par la collectivité.", "v": 0, "e": "C'est typiquement une campagne de promotion publicitaire des réalisations ou de la gestion de la collectivité, interdite dans les six mois (Code électoral, art. L52-1)."}, {"s": "Avancer de deux mois l'inauguration d'un équipement pour qu'elle ait lieu juste avant l'élection.", "v": 0, "e": "Un événement ne doit être ni avancé ni reporté à l'approche des élections (Guide du maire 2026)."}, {"s": "Organiser la cérémonie des vœux habituelle avec un discours neutre, sans référence à l'élection ni aux projets futurs.", "v": 1, "e": "Les vœux restent possibles si le contenu est neutre, d'intérêt général et ne fait aucune référence à l'élection à venir (Guide du maire 2026)."}, {"s": "Ajouter sur le site de la collectivité un lien vers le site de campagne d'une liste.", "v": 0, "e": "Le Guide du maire 2026 assimile ce lien à un avantage en nature prohibé par l'article L52-8 du Code électoral."}, {"s": "Refuser de publier la tribune de l'opposition parce qu'elle critique le bilan du maire.", "v": 0, "e": "Le maire n'a pas de droit de regard sur le contenu de la tribune (art. L2121-27-1 du CGCT). Il ne peut s'y opposer que si le texte est manifestement outrageant, diffamatoire ou injurieux (Guide du maire 2026)."}, {"s": "Utiliser une salle et les téléphones de la mairie pour organiser la campagne d'un candidat.", "v": 0, "e": "L'utilisation partisane des moyens municipaux constitue un avantage prohibé par l'article L52-8 du Code électoral (réponse ministérielle publiée à l'Assemblée nationale)."}, {"s": "Demander à un agent de la collectivité de distribuer les professions de foi d'un candidat.", "v": 0, "e": "Il est interdit à tout agent de l'autorité publique ou municipale de distribuer des bulletins de vote, professions de foi et circulaires des candidats (Code électoral, art. L50)."}, {"s": "Laisser en ligne le site de la collectivité, sans le modifier, la veille du scrutin.", "v": 1, "e": "La jurisprudence n'interdit pas le maintien en ligne d'un site, seulement la diffusion d'un nouveau message de propagande la veille et le jour du scrutin (CE, 8 juillet 2002, n° 240048, cité par une réponse ministérielle)."}, {"s": "Le candidat sortant présente le bilan de son mandat dans son programme, payé par son compte de campagne.", "v": 1, "e": "L'interdiction ne vise pas la présentation par un candidat du bilan de sa gestion. Ces dépenses relèvent du financement de sa campagne, pas de la collectivité (Code électoral, art. L52-1, Guide du maire 2026)."}, {"s": "Mettre en place un numéro d'appel gratuit au profit d'un candidat pendant la période préélectorale.", "v": 0, "e": "Le Guide du maire 2026 range les numéros d'appel gratuits parmi les interdictions des six mois précédant le scrutin (Code électoral, art. L50-1)."}, {"s": "Coller des affiches électorales en dehors des emplacements réservés par la commune.", "v": 0, "e": "Pendant la période électorale, des emplacements spéciaux sont réservés par l'autorité municipale pour l'affichage électoral (Code électoral, art. L51)."}], "quiz": [{"q": "Pour une élection en mars, à partir de quand la collectivité ne peut-elle plus promouvoir ses réalisations ?", "o": ["Le 1er janvier", "Le 1er septembre de l'année précédente", "Le jour du dépôt des candidatures"], "a": 1, "e": "L'interdiction commence le premier jour du sixième mois précédant le mois du scrutin. Le Guide du maire 2026 le confirme : 1er septembre 2025 pour mars 2026."}, {"q": "La collectivité doit-elle arrêter toute communication six mois avant l'élection ?", "o": ["Oui, c'est obligatoire", "Non, elle doit seulement éviter toute propagande", "Oui, sauf pour les réseaux sociaux"], "a": 1, "e": "Aucune disposition n'oblige à arrêter la communication. Elle doit rester neutre et informative (Guide du maire 2026)."}, {"q": "Quelle amende prévoit le Code électoral pour une infraction à l'article L52-1 ?", "o": ["7 500 €", "75 000 €", "750 000 €"], "a": 1, "e": "L'article L90-1 du Code électoral prévoit une amende de 75 000 €."}, {"q": "Le maire peut-il refuser une tribune de l'opposition qui critique son bilan ?", "o": ["Oui, en période électorale", "Non, sauf si elle est manifestement outrageante, diffamatoire ou injurieuse", "Oui, s'il est candidat"], "a": 1, "e": "Le maire n'a pas de droit de regard sur le contenu de la tribune (CGCT, art. L2121-27-1 ; Guide du maire 2026)."}, {"q": "L'interdiction de financer une campagne avec les moyens de la collectivité vaut :", "o": ["Uniquement les six derniers mois", "Uniquement pendant la campagne officielle", "À tout moment"], "a": 2, "e": "L'interdiction de l'article L52-8 est absolue et n'est pas limitée aux périodes préélectorales, selon une réponse ministérielle."}, {"q": "Un agent municipal peut-il distribuer les professions de foi d'un candidat ?", "o": ["Oui, s'il est volontaire", "Non, c'est interdit", "Oui, en dehors de ses heures de service"], "a": 1, "e": "L'article L50 du Code électoral l'interdit à tout agent de l'autorité publique ou municipale."}, {"q": "La veille du scrutin, le site de la collectivité doit-il être fermé ?", "o": ["Oui, obligatoirement", "Non, s'il n'est pas modifié par un nouveau message de propagande", "Oui, à partir de midi"], "a": 1, "e": "Seule la diffusion d'un nouveau message de propagande est interdite à partir de la veille à zéro heure (Code électoral, art. L49 ; CE, 8 juillet 2002)."}, {"q": "Un candidat sortant peut-il présenter le bilan de son mandat ?", "o": ["Non, jamais", "Oui, dans le cadre de sa campagne et à ses frais", "Oui, dans le magazine municipal"], "a": 1, "e": "L'article L52-1 l'autorise, mais ces dépenses relèvent de son financement électoral et non de la collectivité (Guide du maire 2026)."}], "quizPerfect": "Sans faute. Votre service communication est prêt pour le scrutin."};
+
+function EXTRA(){
+  const M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const sm=document.getElementById('calcM'),sy=document.getElementById('calcY'),out=document.getElementById('calcOut');
+  if(sm){M.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m;sm.appendChild(o)});
+    for(let y=2026;y<=2032;y++){const o=document.createElement('option');o.value=y;o.textContent=y;sy.appendChild(o)}
+    sm.value=2;sy.value=2026;
+    const calc=()=>{let m=+sm.value-6,y=+sy.value;if(m<0){m+=12;y--}
+      out.textContent='1er '+M[m]+' '+y;out.classList.remove('flash');void out.offsetWidth;out.classList.add('flash')};
+    sm.onchange=sy.onchange=calc;calc()}
+  const days=['Jeudi','Vendredi','Samedi','Dimanche'];let t=18;
+  const dayEl=document.getElementById('simDay'),hEl=document.getElementById('simHour'),msg=document.getElementById('simMsg');
+  if(!dayEl)return;
+  const show=()=>{const d=Math.floor(t/24),h=t%24;dayEl.textContent=days[Math.min(d,3)];hEl.textContent=String(h).padStart(2,'0')+':00'};
+  document.getElementById('simNext').onclick=()=>{t=Math.min(t+6,72+18);show();msg.className='ph-msg';msg.textContent=''};
+  document.getElementById('simPub').onclick=()=>{
+    const silence=t>=48;
+    msg.className='ph-msg '+(silence?'ko':'ok');
+    msg.textContent=silence?'Bloqué. Le scrutin a lieu dimanche : depuis samedi 0 h, aucun nouveau message de propagande ne peut être diffusé (art. L49). Et ce message est de toute façon de la propagande, interdite aux moyens publics (art. L52-8).':'Techniquement possible, mais ce message vante le bilan des élus : sur un compte de la collectivité, c\'est une campagne de promotion interdite dans les six mois (art. L52-1).';
+  };
+  show();
+}
+
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Titre tapé à la machine
+const words=CFG.words;
+let wi=0,ci=0,del=false;const typed=$('#typed');
+(function type(){const w=words[wi];typed.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,70)}
+  else if(!del){del=true;setTimeout(type,1800)}
+  else if(ci>0){ci--;setTimeout(type,35)}
+  else{del=false;wi=(wi+1)%words.length;setTimeout(type,300)}})();
+
+// Pluie de bits
+const bits=$('#bits');
+for(let i=0;i<34;i++){const s=document.createElement('span');s.className='bit';
+  s.textContent=Math.random()>.5?'1':'0';s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(10+Math.random()*18)+'px';s.style.animationDuration=(6+Math.random()*10)+'s';
+  s.style.animationDelay=(-Math.random()*12)+'s';bits.appendChild(s)}
+
+// Satellites de l'orbite, placés en cercle
+(function(){const ring=$('.ring');if(!ring)return;ring.innerHTML='';
+  CFG.orbit.forEach((t,i)=>{
+    const a=i*Math.PI/2-Math.PI/2,r=44;const d=document.createElement('div');d.className='sat';
+    d.style.left=(50+r*Math.cos(a))+'%';d.style.top=(50+r*Math.sin(a))+'%';
+    d.innerHTML='<span>'+t+'</span>';ring.appendChild(d)})})();
+
+// Défilement : barre, menu actif, bouton haut, parcours
+const bar=$('#progress'),toTop=$('#toTop'),navLinks=$$('nav a');
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  toTop.classList.toggle('show',h.scrollTop>600);
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});
+  navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  if(!$('#path'))return;const p=$('#path').getBoundingClientRect(),vh=innerHeight;
+  const ratio=Math.min(1,Math.max(0,(vh*.6-p.top)/p.height));
+  $('#pathFill').style.height=(ratio*100)+'%';
+  $$('#path .step').forEach(st=>st.classList.toggle('lit',st.getBoundingClientRect().top<vh*.6))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$$('a[href="#mentions"]').forEach(a=>a.addEventListener('click',()=>$('#mentions').open=true));
+
+// Apparition au défilement, compteurs, barres
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  e.target.classList.add('on');
+  e.target.querySelectorAll('.counter').forEach(countUp);
+  e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  io.unobserve(e.target)}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to;let n=0;
+  const t=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(t)},60)}
+
+// Inclinaison 3D au survol
+if(!reduce)$$('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-4px)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+// Effet d'onde sur les boutons
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;
+  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';
+  const d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),650)});
+
+// Détecteur, cartes, accordéon
+$$('.chip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+$$('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('turned')));
+$$('.right button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+
+// Accessibilité clavier et lecteurs d'écran
+function activable(el,role,onAct){el.setAttribute('tabindex','0');el.setAttribute('role',role);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onAct()}})}
+$$('.chip').forEach(c=>{const ans=c.querySelector('.ans');ans.id=ans.id||('ans'+Math.random().toString(36).slice(2));
+  c.setAttribute('aria-expanded','false');c.setAttribute('aria-controls',ans.id);
+  activable(c,'button',()=>c.click());
+  new MutationObserver(()=>c.setAttribute('aria-expanded',c.classList.contains('open'))).observe(c,{attributes:true,attributeFilter:['class']})});
+$$('.flip').forEach(f=>{const fr=f.querySelector('.front'),bk=f.querySelector('.back');
+  f.setAttribute('aria-label',fr.querySelector('h3').textContent+' : retourner la carte');
+  const sync=()=>{const t=f.classList.contains('turned');f.setAttribute('aria-pressed',t);fr.setAttribute('aria-hidden',t);bk.setAttribute('aria-hidden',!t);bk.setAttribute('aria-live','polite')};
+  activable(f,'button',()=>f.click());sync();
+  new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['class']})});
+$$('#check .item').forEach(i=>{i.setAttribute('aria-checked','false');
+  i.setAttribute('aria-label',i.querySelector('h3').textContent);
+  activable(i,'checkbox',()=>i.click());
+  new MutationObserver(()=>i.setAttribute('aria-checked',i.classList.contains('done'))).observe(i,{attributes:true,attributeFilter:['class']})});
+$$('.right button').forEach(b=>{const body=b.nextElementSibling;body.id='r'+Math.random().toString(36).slice(2);
+  b.setAttribute('aria-controls',body.id);b.setAttribute('aria-expanded','false');
+  b.querySelector('.plus').setAttribute('aria-hidden','true');
+  b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.parentElement.classList.contains('open')))});
+$$('.ring,.orbit-zone').forEach(e=>e.setAttribute('aria-hidden','true'));
+
+// Check-list
+const items=$$('#check .item');
+items.forEach(i=>i.addEventListener('click',()=>{i.classList.toggle('done');
+  const p=Math.round(items.filter(x=>x.classList.contains('done')).length/items.length*100);
+  $('#meterBar').style.width=p+'%';
+  $('#meterLabel').textContent=p+' % de la check-list cochée'+(p===100?' : '+CFG.checkDone:'')}));
+
+// Jeu peut / ne peut pas
+const G=CFG.game||[];
+let gi=0,gs=0;
+function gRender(){const it=G[gi];$('#gCount').textContent=`Affirmation ${gi+1} sur ${G.length}`;
+  const st=$('#gStmt');st.classList.add('out');
+  setTimeout(()=>{st.textContent=it.s;st.classList.remove('out')},200);
+  $$('.gbtn').forEach(b=>b.disabled=false);$('#gFeed').className='gfeed';$('#gNext').style.display='none'}
+if(G.length){$$('.gbtn').forEach(b=>b.addEventListener('click',()=>{const it=G[gi],ok=(+b.dataset.v===it.v);
+  if(ok)gs++;$('#gScore').textContent='Bonnes réponses : '+gs;
+  $$('.gbtn').forEach(x=>x.disabled=true);
+  const f=$('#gFeed');f.innerHTML=(ok?'<b>Bien vu.</b> ':'<b>Raté.</b> ')+it.e;f.className='gfeed show';
+  const d=document.createElement('div');d.textContent=it.s;$(it.v?'#pileCan':'#pileCannot').appendChild(d);
+  const n=$('#gNext');n.style.display='inline-flex';setTimeout(()=>n.focus(),50);
+  if(gi===G.length-1){n.textContent='Rejouer';n.onclick=()=>{gi=0;gs=0;$('#gScore').textContent='Bonnes réponses : 0';$('#pileCan').innerHTML='';$('#pileCannot').innerHTML='';n.textContent='Suivante';gRender()}}
+  else n.onclick=()=>{gi++;gRender();setTimeout(()=>$('.gbtn.can').focus(),250)}}));
+gRender();}
+
+// Quiz final
+const Q=CFG.quiz;
+let qi=0,score=0;const box=$('#quizBox');
+function confetti(){const c=['#e4572e','#f3a712','#1b998b','#14213d'];
+  for(let i=0;i<60;i++){const s=document.createElement('span');s.className='confetti';
+    s.style.left=Math.random()*100+'%';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';
+    box.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+function render(){
+  if(qi>=Q.length){box.innerHTML=`<div class="score"><div class="big">${score}/${Q.length}</div><p>${score===Q.length?CFG.quizPerfect:score>=Q.length-2?"Très bien, les bases sont solides.":"Un petit tour dans les chapitres et ce sera parfait."}</p><button class="btn" id="replay">Rejouer</button></div>`;
+    $('#replay').onclick=()=>{qi=0;score=0;render()};if(score>=Q.length-2&&!reduce)confetti();return}
+  const it=Q[qi];
+  box.innerHTML=`<div class="q-head"><span>Question ${qi+1} sur ${Q.length}</span><span>Score : ${score}</span></div><div class="q-bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="q-text">${it.q}</div><div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="explain"></div><button class="btn" style="display:none">Question suivante</button>`;
+  box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i;box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    box.querySelectorAll('.opt')[it.a].classList.add('good');
+    if(i===it.a)score++;else b.classList.add('bad');
+    const ex=box.querySelector('.explain');ex.className='explain show';ex.innerHTML=(i===it.a?'<b>Exact.</b> ':'<b>Pas tout à fait.</b> ')+it.e;
+    const n=box.querySelector('.btn');n.style.display='inline-flex';n.onclick=()=>{qi++;render();const f=box.querySelector('.opt');if(f)f.focus()};n.focus()}))}
+render();
+
+if(window.EXTRA)EXTRA();
+
+</script>
+</body>
+</html>
